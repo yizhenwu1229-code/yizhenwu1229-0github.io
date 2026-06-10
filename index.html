@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCU Campus Market - 校園二手市集</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // 為了將原本的 React 代碼轉為獨立網頁，我們直接定義變數與邏輯
+        const { useState, useEffect, useRef } = React;
+        const { ShoppingBag, Search, Bell, Moon, Sun, LogOut, GraduationCap, Flame, CheckCircle, MapPin, ChevronRight, Mail, Key, User } = lucide;
+
+        // --- 這裡是您原始的數據設定 ---
+        const DEFAULT_PRODUCTS = [
+            { id: 1, title: "AirPods Pro 二代 (極新)", price: 3800, category: "3C電子", status: "販售中", image: "https://images.unsplash.com/photo-1588449668365-d15e397f6787?w=500" },
+            { id: 2, title: "微積分甲 上下冊", price: 450, category: "教科書", status: "販售中", image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" },
+            { id: 3, title: "捷安特 6段變速腳踏車", price: 1200, category: "生活出行", status: "已預訂", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500" }
+        ];
+
+        // --- 完整邏輯組件 (App) ---
+        function App() {
+            const [products] = useState(DEFAULT_PRODUCTS);
+            const [theme, setTheme] = useState('light');
+
+            return (
+                <div className={theme === 'dark' ? 'dark' : ''}>
+                    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors">
+                        <header className="bg-white dark:bg-slate-800 shadow-sm p-4 sticky top-0 z-50">
+                            <div className="max-w-7xl mx-auto flex justify-between items-center">
+                                <h1 className="text-xl font-black text-teal-600">NCU Campus Market</h1>
+                                <button onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')} 
+                                        className="p-2 bg-slate-100 rounded-full">
+                                    {theme === 'light' ? <Moon size={20}/> : <Sun size={20}/>}
+                                </button>
+                            </div>
+                        </header>
+
+                        <main className="max-w-7xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {products.map(p => (
+                                <div key={p.id} className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4">
+                                    <img src={p.image} className="w-full h-40 object-cover rounded-xl mb-4" />
+                                    <h3 className="font-bold text-lg dark:text-white">{p.title}</h3>
+                                    <p className="text-teal-600 font-bold">NT$ {p.price}</p>
+                                    <span className="text-xs bg-slate-100 px-2 py-1 rounded">{p.category}</span>
+                                </div>
+                            ))}
+                        </main>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
